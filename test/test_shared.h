@@ -2821,6 +2821,31 @@ UTF8_TEST(utf8casecmp, latin_extended_d) {
 #pragma warning(disable : 4310)
 #endif
 
+UTF8_TEST(utf8ncpy, complete_multibyte_copy) {
+  const utf8_int8_t source[] = {
+      (utf8_int8_t)0xc2, (utf8_int8_t)0xb0, (utf8_int8_t)0xc2,
+      (utf8_int8_t)0xaf, '\\', '_', '(', (utf8_int8_t)0xe3,
+      (utf8_int8_t)0x83, (utf8_int8_t)0x84, ')', '_', '/',
+      (utf8_int8_t)0xc2, (utf8_int8_t)0xaf, (utf8_int8_t)0xc2,
+      (utf8_int8_t)0xb0, 0};
+  utf8_int8_t copy[sizeof(source) + 3];
+  size_t i, n;
+
+  for (n = sizeof(source); n < sizeof(copy); n++) {
+    for (i = 0; i < sizeof(copy); i++) {
+      copy[i] = 0x55;
+    }
+    ASSERT_EQ(copy, utf8ncpy(copy, source, n));
+    for (i = 0; i < sizeof(source); i++) {
+      ASSERT_EQ((int)source[i], (int)copy[i]);
+    }
+    for (; i < n; i++) {
+      ASSERT_EQ(0, copy[i]);
+    }
+    ASSERT_EQ(0x55, copy[n]);
+  }
+}
+
 UTF8_TEST(utf8ncat, unterminated_source) {
   const utf8_int8_t src[] = {'a', 'b', 'c'};
   const utf8_int8_t expected[] = {'x', 'a', 'b', 'c', 0, 'z'};
