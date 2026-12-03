@@ -1465,8 +1465,10 @@ int utf8makevalid(utf8_int8_t *str, const utf8_int32_t replacement) {
 
       /* 3-byte utf8 code point (began with 0b1110xxxx) */
       (void)utf8codepoint(read, &codepoint);
-      if ((codepoint >= 0xd800) && (codepoint <= 0xdfff)) {
-        /* UTF-16 surrogate code points are not valid Unicode scalars. */
+      if ((0 == codepoint) ||
+          ((codepoint >= 0xd800) && (codepoint <= 0xdfff))) {
+        /* An overlong encoding of NUL would terminate the string early, and
+         * UTF-16 surrogate code points are not valid Unicode scalars. */
         *write++ = r;
         read++;
         continue;
@@ -1483,7 +1485,14 @@ int utf8makevalid(utf8_int8_t *str, const utf8_int32_t replacement) {
       }
 
       /* 2-byte utf8 code point (began with 0b110xxxxx) */
-      read = utf8codepoint(read, &codepoint);
+      (void)utf8codepoint(read, &codepoint);
+      if (0 == codepoint) {
+        /* An overlong encoding of NUL would terminate the string early. */
+        *write++ = r;
+        read++;
+        continue;
+      }
+      read += 2;
       write = utf8catcodepoint(write, codepoint, 2);
     } else if (0x00 == (0x80 & *read)) {
       /* 1-byte ascii (began with 0b0xxxxxxx) */
