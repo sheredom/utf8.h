@@ -2706,6 +2706,20 @@ UTF8_TEST(utf8makevalid, overlong_four_byte_nul_rejected) {
   EXPECT_STREQ("####", str2);
 }
 
+UTF8_TEST(utf8makevalid, overlong_two_and_three_byte_nul_rejected) {
+  /* Overlong 2-byte (\xc0\x80) and 3-byte (\xe0\x80\x80) encodings of U+0000
+   * must be rejected rather than written as an embedded NUL byte which would
+   * prematurely terminate the string and drop the data after it. */
+  char str1[] = "A\xc0\x80" "B";
+  char str2[] = "A\xe0\x80\x80" "B";
+
+  ASSERT_EQ(0, utf8makevalid(str1, '?'));
+  EXPECT_STREQ("A??B", str1);
+
+  ASSERT_EQ(0, utf8makevalid(str2, '?'));
+  EXPECT_STREQ("A???B", str2);
+}
+
 UTF8_TEST(utf8makevalid, mixed_inputs) {
   /* Complex mixed inputs containing ASCII, valid multibyte UTF-8, truncated sequences,
    * invalid leading bytes, and out-of-range sequences together. */
