@@ -1589,7 +1589,7 @@ utf8_constexpr14_impl int utf8codepointvisualwidth(utf8_int32_t chr) {
       ((0x05c1 <= chr) && (0x05c2 >= chr)) ||
       ((0x05c4 <= chr) && (0x05c5 >= chr)) || (0x05c7 == chr) ||
       ((0x0600 <= chr) && (0x0603 >= chr)) ||
-      ((0x0610 <= chr) && (0x0615 >= chr)) ||
+      ((0x0610 <= chr) && (0x0615 >= chr)) || (0x061c == chr) ||
       ((0x064b <= chr) && (0x065e >= chr)) || (0x0670 == chr) ||
       ((0x06d6 <= chr) && (0x06e4 >= chr)) ||
       ((0x06e7 <= chr) && (0x06e8 >= chr)) ||
@@ -1661,6 +1661,7 @@ utf8_constexpr14_impl int utf8codepointvisualwidth(utf8_int32_t chr) {
       ((0x200b <= chr) && (0x200f >= chr)) ||
       ((0x202a <= chr) && (0x202e >= chr)) ||
       ((0x2060 <= chr) && (0x2063 >= chr)) ||
+      ((0x2066 <= chr) && (0x2069 >= chr)) ||
       ((0x206a <= chr) && (0x206f >= chr)) ||
       ((0x20d0 <= chr) && (0x20ef >= chr)) ||
       ((0x302a <= chr) && (0x302f >= chr)) ||
