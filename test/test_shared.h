@@ -1661,6 +1661,14 @@ UTF8_TEST(utf8codepointvisualwidth, control) {
   ASSERT_EQ(-1, utf8codepointvisualwidth(0x9f));
 }
 
+UTF8_TEST(utf8codepointvisualwidth, bidi_controls) {
+  ASSERT_EQ(0, utf8codepointvisualwidth(0x061c)); /* Arabic letter mark */
+  ASSERT_EQ(0, utf8codepointvisualwidth(0x2066)); /* Left-to-right isolate */
+  ASSERT_EQ(0, utf8codepointvisualwidth(0x2067)); /* Right-to-left isolate */
+  ASSERT_EQ(0, utf8codepointvisualwidth(0x2068)); /* First strong isolate */
+  ASSERT_EQ(0, utf8codepointvisualwidth(0x2069)); /* Pop directional isolate */
+}
+
 UTF8_TEST(utf8codepointvisualwidth, zero_width) {
   struct ZeroWidthRange {
     utf8_int32_t first;
