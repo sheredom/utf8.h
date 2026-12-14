@@ -1225,7 +1225,8 @@ utf8_constexpr14_impl utf8_int8_t *
 utf8ncasestr(const utf8_int8_t *haystack, size_t haystack_len,
              const utf8_int8_t *needle, size_t needle_len) {
   size_t needle_offset = 0, haystack_offset = 0, haystack_start = 0;
-  size_t codepoint_size = 0, match_haystack_offset = 0;
+  size_t first_needle_size = 0, match_haystack_offset = 0;
+  utf8_int32_t first_lower = 0, first_upper = 0;
   size_t haystack_codepoint_size = 0, needle_codepoint_size = 0;
   utf8_int32_t needle_codepoint = 0, haystack_codepoint = 0;
   const utf8_int8_t *next_codepoint = utf8_null;
@@ -1243,6 +1244,11 @@ utf8ncasestr(const utf8_int8_t *haystack, size_t haystack_len,
     if (utf8_null == next_codepoint) {
       return utf8_null;
     }
+    if (0 == needle_offset) {
+      first_needle_size = (size_t)(next_codepoint - needle);
+      first_lower = utf8lwrcodepoint(needle_codepoint);
+      first_upper = utf8uprcodepoint(needle_codepoint);
+    }
     needle_offset = (size_t)(next_codepoint - needle);
   }
 
@@ -1258,10 +1264,14 @@ utf8ncasestr(const utf8_int8_t *haystack, size_t haystack_len,
       continue;
     }
 
-    codepoint_size = (size_t)(next_codepoint - (haystack + haystack_offset));
-    haystack_offset += codepoint_size;
-    match_haystack_offset = haystack_start;
-    needle_offset = 0;
+    /* Reuse the decoded candidate and the first codepoint of the needle. */
+    haystack_offset = (size_t)(next_codepoint - haystack);
+    if ((utf8lwrcodepoint(haystack_codepoint) != first_lower) &&
+        (utf8uprcodepoint(haystack_codepoint) != first_upper)) {
+      continue;
+    }
+    match_haystack_offset = haystack_offset;
+    needle_offset = first_needle_size;
     matches = 1;
 
     while (needle_offset < needle_len) {

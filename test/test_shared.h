@@ -908,6 +908,16 @@ UTF8_TEST(utf8ncasestr, widths) {
                          missing_needle, sizeof(missing_needle)));
 }
 
+UTF8_TEST(utf8ncasestr, overlapping_first_codepoint) {
+  /* The first sigma fails at the suffix. The second matches final sigma
+   * through its uppercase mapping, and must still be tried. */
+  static const utf8_int8_t haystack[] = {0xce, 0xa3, 0xce, 0xa3, 'X'};
+  static const utf8_int8_t needle[] = {0xcf, 0x82, 'x'};
+
+  ASSERT_EQ(haystack + 2,
+            utf8ncasestr(haystack, sizeof(haystack), needle, sizeof(needle)));
+}
+
 UTF8_TEST(utf8ncasestr, final_sigma) {
   static const utf8_int8_t haystack_upper[] = {'\xce', '\x9f', '\xce', '\x94',
                                                '\xce', '\x9f', '\xce', '\xa3'};
