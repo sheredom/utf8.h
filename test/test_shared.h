@@ -911,11 +911,12 @@ UTF8_TEST(utf8ncasestr, widths) {
 UTF8_TEST(utf8ncasestr, overlapping_first_codepoint) {
   /* The first sigma fails at the suffix. The second matches final sigma
    * through its uppercase mapping, and must still be tried. */
-  static const utf8_int8_t haystack[] = {0xce, 0xa3, 0xce, 0xa3, 'X'};
-  static const utf8_int8_t needle[] = {0xcf, 0x82, 'x'};
+  static const utf8_int8_t sigma_haystack[] = {0xce, 0xa3, 0xce, 0xa3, 'X'};
+  static const utf8_int8_t sigma_needle[] = {0xcf, 0x82, 'x'};
 
-  ASSERT_EQ(haystack + 2,
-            utf8ncasestr(haystack, sizeof(haystack), needle, sizeof(needle)));
+  ASSERT_EQ(sigma_haystack + 2,
+            utf8ncasestr(sigma_haystack, sizeof(sigma_haystack), sigma_needle,
+                         sizeof(sigma_needle)));
 }
 
 UTF8_TEST(utf8ncasestr, final_sigma) {
