@@ -2461,23 +2461,14 @@ utf8sep(utf8_int8_t ** stringp, const utf8_int8_t *delim)
     return utf8_null;
   }
 
-  t = p = *stringp;
-
-  while ('\0' != *p) { 
-    utf8_int8_t *n;
-    utf8_int32_t c;
-
-    n = utf8codepoint(p, &c);
-    if (utf8_null == utf8chr(delim, c)) {
-      p = n;
-    }
-    else { 
-      *p = '\0';
-      *stringp = n;
-      return t;
-    }
+  t = *stringp;
+  p = utf8pbrk(t, delim);
+  if (utf8_null != p) {
+    *stringp = p + utf8codepointcalcsize(p);
+    *p = '\0';
+  } else {
+    *stringp = utf8_null;
   }
-  *stringp = utf8_null;
   return t;
 }
 

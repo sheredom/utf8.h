@@ -3268,6 +3268,21 @@ UTF8_TEST(utf8sep, no_delims_founs) {
   ASSERT_TRUE(NULL == p);
 }
 
+UTF8_TEST(utf8sep, consecutive_multibyte_delimiters) {
+  utf8_int8_t str[] = {'a', (utf8_int8_t)0xc2, (utf8_int8_t)0xa1,
+                       (utf8_int8_t)0xc2, (utf8_int8_t)0xa2, ',', '\0'};
+  const utf8_int8_t delim[] = {',', (utf8_int8_t)0xc2, (utf8_int8_t)0xa2, '\0'};
+  utf8_int8_t *next = str;
+
+  ASSERT_TRUE(utf8sep(&next, delim) == str);
+  ASSERT_TRUE(next == str + 5);
+  ASSERT_EQ(0, str[3]);
+  ASSERT_TRUE(utf8sep(&next, delim) == str + 5);
+  ASSERT_EQ(0, str[5]);
+  ASSERT_TRUE(utf8sep(&next, delim) == str + 6);
+  ASSERT_TRUE(next == NULL);
+}
+
 UTF8_TEST(utf8sep, delim_uft8) { 
   utf8_int8_t str[]             = {(utf8_int8_t)0xd0, (utf8_int8_t)0xbc,
                                    (utf8_int8_t)0xd0, (utf8_int8_t)0xb0,
