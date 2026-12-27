@@ -1684,6 +1684,7 @@ utf8_constexpr14_impl int utf8codepointvisualwidth(utf8_int32_t chr) {
       ((0x10a05 <= chr) && (0x10a06 >= chr)) ||
       ((0x10a0c <= chr) && (0x10a0f >= chr)) ||
       ((0x10a38 <= chr) && (0x10a3a >= chr)) || (0x10a3f == chr) ||
+      (0x16fe4 == chr) ||
       ((0x1d167 <= chr) && (0x1d169 >= chr)) ||
       ((0x1d173 <= chr) && (0x1d182 >= chr)) ||
       ((0x1d185 <= chr) && (0x1d18b >= chr)) ||
@@ -1694,17 +1695,90 @@ utf8_constexpr14_impl int utf8codepointvisualwidth(utf8_int32_t chr) {
     return 0;
   }
 
-  /* Wide (double-width) codepoints, mostly East Asian scripts. */
+  /* Wide (double-width) codepoints: East Asian scripts and emoji. The ranges
+   * cover the W and F classes of EastAsianWidth.txt in Unicode 18. */
   if ((0x1100 <= chr) &&
-      (((0x1100 <= chr) && (0x115f >= chr)) || (0x2329 == chr) ||
-       (0x232a == chr) ||
+      (((0x1100 <= chr) && (0x115f >= chr)) ||
+       ((0x231a <= chr) && (0x231b >= chr)) || (0x2329 == chr) ||
+       (0x232a == chr) || ((0x23e9 <= chr) && (0x23ec >= chr)) ||
+       (0x23f0 == chr) || (0x23f3 == chr) ||
+       ((0x25fd <= chr) && (0x25fe >= chr)) ||
+       ((0x2614 <= chr) && (0x2615 >= chr)) ||
+       ((0x2630 <= chr) && (0x2637 >= chr)) ||
+       ((0x2648 <= chr) && (0x2653 >= chr)) || (0x267f == chr) ||
+       ((0x268a <= chr) && (0x268f >= chr)) || (0x2693 == chr) ||
+       (0x26a1 == chr) || ((0x26aa <= chr) && (0x26ab >= chr)) ||
+       ((0x26bd <= chr) && (0x26be >= chr)) ||
+       ((0x26c4 <= chr) && (0x26c5 >= chr)) || (0x26ce == chr) ||
+       (0x26d4 == chr) || (0x26ea == chr) ||
+       ((0x26f2 <= chr) && (0x26f3 >= chr)) || (0x26f5 == chr) ||
+       (0x26fa == chr) || (0x26fd == chr) || (0x2705 == chr) ||
+       ((0x270a <= chr) && (0x270b >= chr)) || (0x2728 == chr) ||
+       (0x274c == chr) || (0x274e == chr) ||
+       ((0x2753 <= chr) && (0x2755 >= chr)) || (0x2757 == chr) ||
+       ((0x2795 <= chr) && (0x2797 >= chr)) || (0x27b0 == chr) ||
+       (0x27bf == chr) || ((0x2b1b <= chr) && (0x2b1c >= chr)) ||
+       (0x2b50 == chr) || (0x2b55 == chr) ||
        (((0x2e80 <= chr) && (0xa4cf >= chr)) && (0x303f != chr)) ||
+       ((0xa960 <= chr) && (0xa97c >= chr)) ||
        ((0xac00 <= chr) && (0xd7a3 >= chr)) ||
        ((0xf900 <= chr) && (0xfaff >= chr)) ||
        ((0xfe10 <= chr) && (0xfe19 >= chr)) ||
        ((0xfe30 <= chr) && (0xfe6f >= chr)) ||
        ((0xff00 <= chr) && (0xff60 >= chr)) ||
        ((0xffe0 <= chr) && (0xffe6 >= chr)) ||
+       ((0x16fe0 <= chr) && (0x16fe3 >= chr)) ||
+       ((0x16ff0 <= chr) && (0x16ff6 >= chr)) ||
+       ((0x17000 <= chr) && (0x18cda >= chr)) ||
+       ((0x18cff <= chr) && (0x18d20 >= chr)) ||
+       ((0x18d80 <= chr) && (0x18df2 >= chr)) ||
+       ((0x18e00 <= chr) && (0x19191 >= chr)) ||
+       ((0x191a0 <= chr) && (0x191d2 >= chr)) ||
+       ((0x1aff0 <= chr) && (0x1aff3 >= chr)) ||
+       ((0x1aff5 <= chr) && (0x1affb >= chr)) ||
+       ((0x1affd <= chr) && (0x1affe >= chr)) ||
+       ((0x1b000 <= chr) && (0x1b128 >= chr)) || (0x1b132 == chr) ||
+       ((0x1b150 <= chr) && (0x1b152 >= chr)) || (0x1b155 == chr) ||
+       ((0x1b164 <= chr) && (0x1b168 >= chr)) ||
+       ((0x1b170 <= chr) && (0x1b2fb >= chr)) ||
+       ((0x1d300 <= chr) && (0x1d356 >= chr)) ||
+       ((0x1d360 <= chr) && (0x1d376 >= chr)) || (0x1f004 == chr) ||
+       (0x1f0cf == chr) || (0x1f18e == chr) ||
+       ((0x1f191 <= chr) && (0x1f19a >= chr)) || (0x1f1ae == chr) ||
+       ((0x1f200 <= chr) && (0x1f202 >= chr)) ||
+       ((0x1f210 <= chr) && (0x1f23b >= chr)) ||
+       ((0x1f240 <= chr) && (0x1f248 >= chr)) ||
+       ((0x1f250 <= chr) && (0x1f251 >= chr)) ||
+       ((0x1f260 <= chr) && (0x1f265 >= chr)) ||
+       ((0x1f300 <= chr) && (0x1f320 >= chr)) ||
+       ((0x1f32d <= chr) && (0x1f335 >= chr)) ||
+       ((0x1f337 <= chr) && (0x1f37c >= chr)) ||
+       ((0x1f37e <= chr) && (0x1f393 >= chr)) ||
+       ((0x1f3a0 <= chr) && (0x1f3ca >= chr)) ||
+       ((0x1f3cf <= chr) && (0x1f3d3 >= chr)) ||
+       ((0x1f3e0 <= chr) && (0x1f3f0 >= chr)) || (0x1f3f4 == chr) ||
+       ((0x1f3f8 <= chr) && (0x1f43e >= chr)) || (0x1f440 == chr) ||
+       ((0x1f442 <= chr) && (0x1f4fc >= chr)) ||
+       ((0x1f4ff <= chr) && (0x1f53d >= chr)) ||
+       ((0x1f54b <= chr) && (0x1f54e >= chr)) ||
+       ((0x1f550 <= chr) && (0x1f567 >= chr)) || (0x1f57a == chr) ||
+       ((0x1f595 <= chr) && (0x1f596 >= chr)) || (0x1f5a4 == chr) ||
+       ((0x1f5fb <= chr) && (0x1f64f >= chr)) ||
+       ((0x1f680 <= chr) && (0x1f6c5 >= chr)) || (0x1f6cc == chr) ||
+       ((0x1f6d0 <= chr) && (0x1f6d2 >= chr)) ||
+       ((0x1f6d5 <= chr) && (0x1f6d9 >= chr)) ||
+       ((0x1f6dc <= chr) && (0x1f6df >= chr)) ||
+       ((0x1f6eb <= chr) && (0x1f6ec >= chr)) ||
+       ((0x1f6f4 <= chr) && (0x1f6fc >= chr)) || (0x1f7da == chr) ||
+       ((0x1f7e0 <= chr) && (0x1f7eb >= chr)) || (0x1f7f0 == chr) ||
+       ((0x1f90c <= chr) && (0x1f93a >= chr)) ||
+       ((0x1f93c <= chr) && (0x1f945 >= chr)) ||
+       ((0x1f947 <= chr) && (0x1f9ff >= chr)) ||
+       ((0x1fa70 <= chr) && (0x1fa7c >= chr)) ||
+       ((0x1fa80 <= chr) && (0x1fac6 >= chr)) || (0x1fac8 == chr) ||
+       ((0x1facc <= chr) && (0x1fadd >= chr)) ||
+       ((0x1fadf <= chr) && (0x1faeb >= chr)) ||
+       ((0x1faef <= chr) && (0x1fafa >= chr)) ||
        ((0x20000 <= chr) && (0x2fffd >= chr)) ||
        ((0x30000 <= chr) && (0x3fffd >= chr)))) {
     return 2;
