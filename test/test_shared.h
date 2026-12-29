@@ -1544,6 +1544,24 @@ UTF8_TEST(utf8ncasecmp, latin_extended_a) {
 	ASSERT_EQ(96, utf8ncasecmp("Camón Romasan", "camu", 4));
 }
 
+UTF8_TEST(utf8ncasecmp, stops_after_n_bytes_invalid) {
+  /* A stray continuation byte and an overlong encoding take up a different
+   * number of bytes than the codepoint they decode to. The bytes after n
+   * differ, but must not be looked at. */
+  ASSERT_EQ(0, utf8ncasecmp("\x80" "a", "\x80" "b", 1));
+  ASSERT_EQ(0, utf8ncasecmp("\xc1\xa1" "b", "\xc1\xa1" "c", 2));
+}
+
+UTF8_TEST(utf8ncasecmp, stops_after_n_bytes_mixed_size) {
+  /* U+0251 is 2 bytes and its uppercase U+2C6D is 3 bytes. */
+  ASSERT_EQ(0, utf8ncasecmp("\xc9\x91" "a", "\xe2\xb1\xad" "b", 3));
+  ASSERT_EQ(0, utf8ncasecmp("\xe2\xb1\xad" "b", "\xc9\x91" "a", 3));
+
+  /* Both strings have used 5 of the 6 bytes, so the last one still counts. */
+  ASSERT_GT(0, utf8ncasecmp("\xc9\x91" "\xe2\xb1\xad" "a",
+                            "\xe2\xb1\xad" "\xc9\x91" "b", 6));
+}
+
 UTF8_TEST(utf8codepoint, data) {
   utf8_int32_t codepoint;
   void *v;
