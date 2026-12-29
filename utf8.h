@@ -687,7 +687,7 @@ utf8_constexpr14_impl int utf8ncasecmp(const utf8_int8_t *src1,
       if (c1 != c2) {
         return c1 - c2;
       } else {
-        return 0;
+        return utf8ncmp(s1, s2, n);
       }
     }
 
@@ -698,7 +698,7 @@ utf8_constexpr14_impl int utf8ncasecmp(const utf8_int8_t *src1,
       if (c1 != c2) {
         return c1 - c2;
       } else {
-        return 0;
+        return utf8ncmp(s1, s2, n);
       }
     }
 
@@ -709,7 +709,7 @@ utf8_constexpr14_impl int utf8ncasecmp(const utf8_int8_t *src1,
       if (c1 != c2) {
         return c1 - c2;
       } else {
-        return 0;
+        return utf8ncmp(s1, s2, n);
       }
     }
 

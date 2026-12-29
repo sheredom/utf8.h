@@ -1520,6 +1520,14 @@ UTF8_TEST(utf8ncasecmp, gt_large) { ASSERT_GT(0, utf8ncasecmp(data, gt, 4000)); 
 
 UTF8_TEST(utf8ncasecmp, gt_small) { ASSERT_EQ(0, utf8ncasecmp(data, gt, 7)); }
 
+UTF8_TEST(utf8ncasecmp, truncated_codepoint) {
+  /* n stops inside a codepoint, but the bytes that are compared differ */
+  ASSERT_LT(0, utf8ncasecmp("\xce\xa9", "\xc3\xa9", 1));
+  ASSERT_GT(0, utf8ncasecmp("\xe3\x81\x82", "\xe4\xb8\xad", 2));
+  ASSERT_GT(0, utf8ncasecmp("\xf0\x9f\x98\x80", "\xf0\x9f\x99\x82", 3));
+  ASSERT_EQ(0, utf8ncasecmp("\xe4\xb8\xad", "\xe4\xb8\x81", 2));
+}
+
 UTF8_TEST(utf8ncasecmp, ascii) { ASSERT_EQ(0, utf8ncasecmp(ascii1, ascii2, 4)); }
 UTF8_TEST(utf8ncasecmp, latin_upvslow) {
   ASSERT_EQ(0, utf8ncasecmp(lowersStr, uppersStr, 120));
