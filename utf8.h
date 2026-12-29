@@ -670,17 +670,22 @@ utf8_constexpr14_impl int utf8ncasecmp(const utf8_int8_t *src1,
   utf8_int32_t src1_lwr_cp = 0, src2_lwr_cp = 0, src1_upr_cp = 0,
                src2_upr_cp = 0, src1_orig_cp = 0, src2_orig_cp = 0;
 
+  /* codepoints that match can differ in size, so each string needs its own
+   * count of the bytes left */
+  size_t n1 = n, n2 = n;
+
   do {
     const utf8_int8_t *const s1 = src1;
     const utf8_int8_t *const s2 = src2;
 
     /* first check that we have enough bytes left in n to contain an entire
      * codepoint */
-    if (0 == n) {
+    if ((0 == n1) || (0 == n2)) {
       return 0;
     }
 
-    if ((1 == n) && ((0xc0 == (0xe0 & *s1)) || (0xc0 == (0xe0 & *s2)))) {
+    if (((1 == n1) && (0xc0 == (0xe0 & *s1))) ||
+        ((1 == n2) && (0xc0 == (0xe0 & *s2)))) {
       const utf8_int32_t c1 = (0xe0 & *s1);
       const utf8_int32_t c2 = (0xe0 & *s2);
 
@@ -691,7 +696,8 @@ utf8_constexpr14_impl int utf8ncasecmp(const utf8_int8_t *src1,
       }
     }
 
-    if ((2 >= n) && ((0xe0 == (0xf0 & *s1)) || (0xe0 == (0xf0 & *s2)))) {
+    if (((2 >= n1) && (0xe0 == (0xf0 & *s1))) ||
+        ((2 >= n2) && (0xe0 == (0xf0 & *s2)))) {
       const utf8_int32_t c1 = (0xf0 & *s1);
       const utf8_int32_t c2 = (0xf0 & *s2);
 
@@ -702,7 +708,8 @@ utf8_constexpr14_impl int utf8ncasecmp(const utf8_int8_t *src1,
       }
     }
 
-    if ((3 >= n) && ((0xf0 == (0xf8 & *s1)) || (0xf0 == (0xf8 & *s2)))) {
+    if (((3 >= n1) && (0xf0 == (0xf8 & *s1))) ||
+        ((3 >= n2) && (0xf0 == (0xf8 & *s2)))) {
       const utf8_int32_t c1 = (0xf8 & *s1);
       const utf8_int32_t c2 = (0xf8 & *s2);
 
@@ -715,7 +722,8 @@ utf8_constexpr14_impl int utf8ncasecmp(const utf8_int8_t *src1,
 
     src1 = utf8codepoint(src1, &src1_orig_cp);
     src2 = utf8codepoint(src2, &src2_orig_cp);
-    n -= utf8codepointsize(src1_orig_cp);
+    n1 -= (size_t)(src1 - s1);
+    n2 -= (size_t)(src2 - s2);
 
     src1_lwr_cp = utf8lwrcodepoint(src1_orig_cp);
     src2_lwr_cp = utf8lwrcodepoint(src2_orig_cp);
@@ -733,7 +741,7 @@ utf8_constexpr14_impl int utf8ncasecmp(const utf8_int8_t *src1,
     /* if they don't match, then we return the difference between the characters
      */
     return src1_lwr_cp - src2_lwr_cp;
-  } while (0 < n);
+  } while ((0 < n1) && (0 < n2));
 
   /* both utf8 strings matched */
   return 0;
