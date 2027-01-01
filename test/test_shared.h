@@ -2709,6 +2709,23 @@ UTF8_TEST(utf8makevalid, invalid_replacement) {
   ASSERT_NE(0, utf8makevalid(invalid, 0x80));
 }
 
+UTF8_TEST(utf8makevalid, non_positive_replacement) {
+  /* A negative replacement would be written as an invalid byte, and a
+   * zero replacement would terminate the string at the first invalid
+   * sequence. Both must be rejected without modifying the string. */
+  const utf8_int32_t replacements[] = {-1, 0};
+  size_t i;
+
+  for (i = 0; i < sizeof(replacements) / sizeof(replacements[0]); i++) {
+    char invalid[] = {'\xff', 'a', '\0'};
+
+    ASSERT_NE(0, utf8makevalid(invalid, replacements[i]));
+    ASSERT_EQ('\xff', invalid[0]);
+    ASSERT_EQ('a', invalid[1]);
+    ASSERT_EQ('\0', invalid[2]);
+  }
+}
+
 UTF8_TEST(utf8makevalid, replaces_non_scalar_values) {
   const char *const inputs[] = {
       "A\xed\xa0\x80" "B", "A\xed\xbf\xbf" "B",

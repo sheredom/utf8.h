@@ -228,7 +228,8 @@ Similar to `utf8valid`, except that only at most `n` bytes of `src` are looked.
 int utf8makevalid(void *str, utf8_int32_t replacement);
 ```
 Return 0 on success. Makes the `str` valid by replacing invalid sequences with
-the 1-byte `replacement` codepoint.
+the 1-byte `replacement` codepoint, which must be in the range 1 to 0x7f.
+Returns -1 without modifying `str` if `replacement` is out of range.
 
 ```c
 void *utf8codepoint(const void *str, utf8_int32_t *out_codepoint);
