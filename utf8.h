@@ -267,7 +267,9 @@ utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t *
 utf8nvalid(const utf8_int8_t *str, size_t n);
 
 /* Given a null-terminated string, makes the string valid by replacing invalid
- * codepoints with a 1-byte replacement. Returns 0 on success. */
+ * codepoints with a 1-byte replacement. The replacement must be in the range
+ * 1 to 0x7f. Returns 0 on success, or -1 without modifying the string if the
+ * replacement is out of range. */
 utf8_nonnull utf8_weak int utf8makevalid(utf8_int8_t *str,
                                          const utf8_int32_t replacement);
 
@@ -1436,7 +1438,9 @@ int utf8makevalid(utf8_int8_t *str, const utf8_int32_t replacement) {
   const utf8_int8_t r = (utf8_int8_t)replacement;
   utf8_int32_t codepoint = 0;
 
-  if (replacement > 0x7f) {
+  if ((replacement < 1) || (replacement > 0x7f)) {
+    /* A negative replacement would be written as an invalid byte, and a
+     * zero replacement would terminate the string early. */
     return -1;
   }
 
